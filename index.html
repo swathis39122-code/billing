@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nadar Provision Shop - Billing System</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Nadar Provision Shop</h1>
+        <nav>
+          <ul>
+            <li><a href="#products">Products</a></li>
+            <li>
+              <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+            </li>
+            <li><a href="#manage-menu">Manage Menu</a></li>
+            <li><a href="#sales-report">Sales Report</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="products" class="products-section">
+        <div class="container">
+          <h2>Our Products</h2>
+          <div class="products-grid" id="products-grid">
+            <!-- Products will be loaded here by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <section id="cart" class="cart-section">
+        <div class="container">
+          <h2>Shopping Cart & Billing</h2>
+          <div id="cart-items" class="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+          </div>
+          <div class="cart-footer" id="cart-footer" style="display: none">
+            <div class="cart-total">
+              <strong>Total: ₹<span id="cart-total">0</span></strong>
+            </div>
+            <div class="cart-actions">
+              <button class="btn btn-secondary" onclick="clearCart()">
+                🗑️ Clear Cart
+              </button>
+              <button class="btn btn-info" onclick="printBillFromCart()">
+                🖨️ Print Bill
+              </button>
+              <button class="btn btn-primary" onclick="showPaymentModal()">
+                💳 Pay Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage-menu" class="manage-menu-section">
+        <div class="container">
+          <h2>Manage Menu</h2>
+          <button class="btn btn-primary" onclick="showAddProductModal()">
+            Add New Product
+          </button>
+          <div class="menu-grid" id="menu-grid">
+            <!-- Menu items will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <section id="sales-report" class="sales-report-section">
+        <div class="container">
+          <h2>Monthly Sales Report</h2>
+          <div class="report-controls">
+            <select id="report-month" onchange="loadSalesReport()">
+              <option value="">Select Month</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadSalesReport()">
+              Generate Report
+            </button>
+          </div>
+          <div id="sales-report-content" class="report-content">
+            <p class="empty-report">Select a month to view sales report</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closePaymentModal()">&times;</span>
+        <h2>Payment</h2>
+        <div id="bill-content" class="bill-content"></div>
+        <div class="qr-code-container" id="qr-code-container"></div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="printBill()">
+            Print Bill
+          </button>
+          <button class="btn btn-primary" onclick="confirmPayment()">
+            Confirm Payment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeProductModal()">&times;</span>
+        <h2 id="modal-title">Add Product</h2>
+        <form id="product-form" onsubmit="saveProduct(event)">
+          <input type="hidden" id="product-id" />
+          <div class="form-group">
+            <label>Product Name:</label>
+            <input type="text" id="product-name" required />
+          </div>
+          <div class="form-group">
+            <label>Price (₹):</label>
+            <input type="number" id="product-price" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label>Unit:</label>
+            <input
+              type="text"
+              id="product-unit"
+              placeholder="e.g., per kg, per piece"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Image URL:</label>
+            <input
+              type="url"
+              id="product-image"
+              placeholder="https://example.com/image.jpg"
+            />
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeProductModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2024 Nadar Provision Shop. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
